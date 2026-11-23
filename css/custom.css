@@ -44,6 +44,11 @@ body:has(> main.post-main-wrapper):not(:has(> section)) {
 body:has(> main.post-main-wrapper):not(:has(> section)) > main {
   flex: 1 0 auto;
 }
+/* 页头不能被 flex 布局压缩：主内容变长时 #site-header 会被挤成 0 高，
+   绝对定位的头像于是浮到正文上。固定住它的高度。 */
+body:has(> main.post-main-wrapper):not(:has(> section)) > #site-header {
+  flex: 0 0 auto;
+}
 
 /* 正文：18px + 2.0 行高，中文长文更透气 */
 .post-content {
