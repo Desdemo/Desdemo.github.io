@@ -1,0 +1,24 @@
+# Cloudflare Pages 响应头配置（构建产物根目录下的 _headers，Pages 会自动读取）
+# 说明：/css /js /vendors 的引用都带 ?v=<构建时间戳>，可以放心设一年 immutable；
+# /image 下的文件名不带版本号，用 30 天，换图后最多一个月生效。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendors/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/image/*
+  Cache-Control: public, max-age=2592000
+
+/img/*
+  Cache-Control: public, max-age=2592000
