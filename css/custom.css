@@ -175,6 +175,11 @@ body:has(> main.post-main-wrapper):not(:has(> section)) > #site-header {
   #site-header {
     height: 150px !important;
   }
+  /* 页头里的标题/头像/导航图标是绝对定位的，150px 装不下（首页内容高 337px），
+     会溢出到下面的白底上变成白字白底。窄屏直接不显示，品牌在顶栏已经有了。 */
+  #site-header .carousel-content {
+    display: none;
+  }
   #site-header .headfont {
     padding-top: 0.5rem !important;
   }
