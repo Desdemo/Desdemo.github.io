@@ -259,3 +259,254 @@ body:has(> main.post-main-wrapper):not(:has(> section)) > #site-header {
     display: block;
   }
 }
+
+/* =========================================
+   Taste · 寻味：食记文章排版
+   ========================================= */
+.taste-main {
+  --taste-accent: #b4532a;
+  --taste-ink: #2c221b;
+  --taste-body: #463c35;
+  --taste-muted: #8a7b70;
+  --taste-line: #f0e4d9;
+  --taste-soft: #fbf6f0;
+}
+.single-post.taste-article {
+  margin: 0 auto;
+  padding: 4.5rem 6.5% 3.5rem;
+  border-top: 4px solid var(--taste-accent);
+}
+.taste-header {
+  max-width: 40em;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+.taste-header::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.25rem auto 0;
+  border-radius: 999px;
+  background: var(--taste-accent);
+  opacity: 0.55;
+}
+.taste-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #f7ebe3;
+  color: var(--taste-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.taste-kicker:hover,
+.taste-kicker:focus {
+  background: #f3e1d6;
+  color: #8c3d1e;
+  text-decoration: none;
+}
+.taste-title {
+  margin: 0 0 0.9rem;
+  color: var(--taste-ink);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+}
+.taste-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--taste-muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+.taste-meta li {
+  margin: 0;
+  padding: 0;
+}
+.taste-meta .middot {
+  width: 3px;
+  height: 3px;
+  min-width: 3px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #cdbdb1;
+  text-indent: -9999px;
+  overflow: hidden;
+}
+.taste-main .taste-content {
+  max-width: 40em;
+  margin: 0 auto;
+  color: var(--taste-body);
+}
+.single-post.taste-article .taste-content > p:first-child {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  word-break: normal;
+}
+.single-post.taste-article .taste-content > p.taste-lede {
+  margin: 0 0 1.15rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--taste-accent);
+  color: var(--taste-ink);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.taste-content > p {
+  margin: 1.1rem 0 0;
+  color: var(--taste-body);
+}
+.taste-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  max-width: 34em;
+  margin: 1.75rem auto 1rem;
+}
+.taste-figure {
+  margin: 0;
+  text-align: center;
+}
+.taste-figure > a {
+  display: block;
+  border-radius: 0.6rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.taste-figure > a:hover {
+  opacity: 0.94;
+}
+.taste-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.6rem;
+  box-shadow: 0 8px 26px rgba(44, 34, 27, 0.14);
+}
+.taste-gallery .taste-figure img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.taste-figure figcaption {
+  margin-top: 0.65rem;
+  color: var(--taste-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.taste-tip {
+  max-width: 40em;
+  margin: 1.6rem auto 0.5rem;
+  padding: 1rem 1.25rem 1.05rem;
+  border: 1px solid #efe1d5;
+  border-radius: 0.6rem;
+  background: var(--taste-soft);
+}
+.taste-tip-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  color: var(--taste-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.taste-tip-title::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--taste-accent);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.taste-main .taste-tip p {
+  margin: 0;
+  color: #5f5147;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+.taste-receipt {
+  max-width: 300px;
+  margin: 1.9rem auto 0;
+}
+.taste-receipt img {
+  border-radius: 0.75rem;
+  border: 1px solid #f0e6dc;
+  box-shadow: 0 10px 26px rgba(44, 34, 27, 0.12);
+}
+.taste-tags {
+  max-width: 40em;
+  margin: 1.75rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--taste-line);
+}
+.taste-nav {
+  max-width: 40em;
+  margin: 2rem auto 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--taste-line);
+}
+.taste-nav a {
+  text-decoration: none;
+}
+@media (max-width: 767.98px) {
+  .single-post.taste-article {
+    padding: 1.75rem 1.1rem 1.5rem !important;
+  }
+  .taste-header {
+    margin-bottom: 1.5rem;
+  }
+  .taste-kicker {
+    margin-bottom: 0.85rem;
+    font-size: 0.7rem;
+  }
+  .taste-title {
+    font-size: 1.75rem;
+    line-height: 1.35;
+  }
+  .single-post.taste-article .taste-content > p.taste-lede {
+    padding-left: 0.8rem;
+    font-size: 1.12rem;
+    line-height: 1.8;
+  }
+  .taste-gallery {
+    gap: 0.6rem;
+    margin: 1.4rem 0 1rem;
+  }
+  .taste-gallery .taste-figure figcaption {
+    font-size: 0.72rem;
+  }
+  .taste-tip {
+    margin-top: 1.4rem;
+    padding: 0.85rem 1rem 0.9rem;
+  }
+  .taste-receipt {
+    max-width: min(72vw, 280px);
+    margin-top: 1.6rem;
+  }
+}
